@@ -6,12 +6,16 @@ from buffer import ReplayBuffer
 from networks import ActorNetwork, CriticNetwork, ValueNetwork
 
 class Agent(): 
-    def __init__(self, alpha = 0.0003, beta = 0.0003, input_dims = [8], 
-                 env=None, gamma = 0.99, n_actions=2, layer2_size = 256, 
-                 batch_size = 256, reward_scale=2, tau = 0.005): 
-        self.gamma = gamma 
-        self.tau = tau 
-        self.memory = ReplayBuffer(max_size, input_dims, n_action)
+    def __init__(self, input_dims, env, n_actions, alpha=0.0003, beta=0.0003,
+                 gamma=0.99, tau=0.005, max_size=int(1e6)):
+
+        self.gamma = gamma
+        self.tau = tau
+        self.n_actions = n_actions
+
+        # Replay buffer
+        self.memory = ReplayBuffer(max_size, input_dims, n_actions)
+
         self.batch_size = batch_size
         self.n_actions = n_actions
         

@@ -8,8 +8,12 @@ class ReplayBuffer():
         self.new_state_memory = np.zeros((self.mem_size, *input_shape)) #states that result after our actions
         self.action_memory = np.zeros((self.mem_size, n_actions)) 
         self.reward_memory = np.zeros(self.mem_size) 
-        self.terminal_memory = np.zero(self.mem_size, dtype=np.bool) #done flags from env as a way to set terminal states to 0
-    
+        # buffer.py, line ~11
+        self.terminal_memory = np.zeros(
+            self.mem_size,
+            dtype=bool  # was np.bool
+        )
+
     def store_transitions(self, state, action, reward, state_, done):
         index = self.mem_cntr % self.mem_size 
         
