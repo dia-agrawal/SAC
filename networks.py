@@ -1,6 +1,7 @@
 import os 
 import torch as T 
 import torch.nn.functional as F 
+import torch.nn as nn
 import torch.optim as optim 
 from torch.distributions.normal import Normal 
 import numpy as np 
@@ -76,8 +77,8 @@ class ValueNetwork(nn.Module):
         self.load_state_dict(T.load(self.checkpoint_file))
         
 class ActorNetwork(nn.Module): 
-    def __init__(self, alpha, input_dims, fc1_dims=256, 
-                 fc2_dims=256, max_action, n_action = 2, 
+    def __init__(self, alpha, input_dims, max_action, fc1_dims=256, 
+                 fc2_dims=256 , n_action = 2, 
                  name='actor' , chkpt_dir = 'tmp/sac'): 
         super(ActorNetwork, self).__init__()
         self.fc1_dims = fc1_dims
