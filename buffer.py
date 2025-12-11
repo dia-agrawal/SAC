@@ -35,7 +35,6 @@ class ReplayBuffer():
         states_ = self.new_state_memory[batch]
         actions = self.action_memory[batch]
         rewards = self.reward_memory[batch]
-        dones = self.terminal_memory[batch] #haha
         
         return states, actions, rewards, states_, dones 
     

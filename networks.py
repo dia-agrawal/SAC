@@ -113,3 +113,25 @@ class ActorNetwork(nn.Module):
     
     def sample_normal(self, state, reparameterize=True): 
         mu, sigma = self.forward(state)
+        probabilities = Normal(mu, sigma) #constructs normal distribtution obj 
+        
+        if reparameterize: 
+            actions = probabilities.rsample() #allows gradients to flow through the action
+        else: 
+            actions = probabilities.sample() #no gradient 
+        #normal distrubitons are unbounded - infit to + infit, we need a max_action
+        #because 
+        action = T.tanh(actions)*T.tensor(self.max_action).to(self.device) 
+        log_probs = probabilities.log_probs(actions) 
+        log_probs -= T.log(1-action.pow(2)+self.reparam_noise) 
+        log_probs = log_probs.sum(1, keepdim = True)
+        #make it scalar ^^ 
+
+        return action, log_probs
+    
+    def save_checkpoint(self):
+        T.save(self.state_dict(), self.checkpoint_file)
+    
+    def load_checkpoint(self):
+        self.load_state_dict(T.load(self.checkpoint_file))
+    
