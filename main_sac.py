@@ -1,5 +1,13 @@
+from collections import UserDict
+import gym
+import gym.envs.registration as reg
+
+# Patch gym's registry so pybullet_envs finds `env_specs`
+if isinstance(reg.registry, dict):
+    reg.registry = UserDict(reg.registry)
+    reg.registry.env_specs = reg.registry
+
 import pybullet_envs
-import gymnasium as gym 
 import numpy as np 
 from sac_torch import Agent 
 from utils import plot_learning_curve

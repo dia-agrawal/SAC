@@ -16,7 +16,7 @@ class Agent():
         self.n_actions = n_actions
         
         self.actor = ActorNetwork(alpha, input_dims, n_actions = n_actions, 
-                                  name-'actor', max_action = env.action_space.high)
+                                  name = 'actor', max_action = env.action_space.high)
         self.critic_1 = CriticNetwork(beta, input_dims, n_actions=n_actions, 
                                       name = 'critic_1')
         self.critic_2 = CriticNetwork(beta, input_dims, n_actions=n_actions,
@@ -72,8 +72,15 @@ class Agent():
         if self.memory.mem_cntr < self.batch_size: 
             return 
         
-        state, action, reward, new_state, done = \ 
-                self.memory.sample_buffer(self.batch_size)
+        state, action, reward, new_state, done = (
+                                                    state,
+                                                    action,
+                                                    reward,
+                                                    new_state,
+                                                    done
+                                                )
+
+        self.memory.sample_buffer(self.batch_size)
                 
         reward = T.tensor(reward, dtype = T.float).to(self.actor.device)
         done =  T.tensor(done).to(self.actor.device)
