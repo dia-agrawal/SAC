@@ -1,17 +1,44 @@
+# from collections import UserDict
+# import gym
+# import gym.envs.registration as reg
+
+# # Patch gym's registry so pybullet_envs finds `env_specs`
+# if isinstance(reg.registry, dict):
+#     reg.registry = UserDict(reg.registry)
+#     reg.registry.env_specs = reg.registry
+
 from collections import UserDict
 import gym
 import gym.envs.registration as reg
+import gym.wrappers.time_limit as time_limit
 
-# Patch gym's registry so pybullet_envs finds `env_specs`
+# existing registry patch (if you still have it)
 if isinstance(reg.registry, dict):
     reg.registry = UserDict(reg.registry)
     reg.registry.env_specs = reg.registry
+
+
+def _compat_time_limit_step(self, action):
+    """Make TimeLimit work with both old (4-tuple) and new (5-tuple) step APIs."""
+    result = self.env.step(action)
+    if isinstance(result, tuple):
+        if len(result) == 5:
+            obs, reward, terminated, truncated, info = result
+            done = terminated or truncated
+            return obs, reward, done, info
+        elif len(result) == 4:
+            # old API: (obs, reward, done, info)
+            return result
+    return result
+
+time_limit.TimeLimit.step = _compat_time_limit_step
 
 import pybullet_envs
 import numpy as np
 from sac_torch import Agent
 import matplotlib.pyplot as plt
-
+import os
+os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
 def plot_learning_curve(scores, filename):
     x = [i + 1 for i in range(len(scores))]

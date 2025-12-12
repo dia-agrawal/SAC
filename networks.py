@@ -5,7 +5,6 @@ import torch.nn.functional as F
 import torch.optim as optim
 from torch.distributions.normal import Normal
 
-
 class CriticNetwork(nn.Module):
     def __init__(self, beta, input_dims, n_actions,
                  fc1_dims=256, fc2_dims=256,
